@@ -19,14 +19,7 @@
 
 ## 1. 출시 전에 꼭 정해야 할 것
 
-- ☐ **앱 ID 바꾸기**: 지금은 임시값 `com.ljh.bungeoppang`이 들어 있습니다. 예를 들어 `com.juhee.bungeoppang`처럼 본인만 쓰는 이름으로 정하세요. **스토어에 한 번 올리면 영원히 바꿀 수 없습니다.**
-  바꿀 파일:
-  1. `app/capacitor.config.json`의 `appId`
-  2. `app/android/app/build.gradle`의 `namespace`와 `applicationId`
-  3. Android Studio에서 `MainActivity.java`의 패키지 이름을 새 이름으로 바꾸기 (Refactor → Rename)
-  4. Xcode → App 타깃 → Signing & Capabilities → Bundle Identifier
-
-  가장 쉬운 방법은 `app/android`와 `app/ios` 폴더를 지우고, 1번을 고친 다음 `npx cap add android`와 `npx cap add ios`를 다시 실행하는 것입니다. 이때 세로 고정과 아이폰 전용 설정이 지워지므로 아래 "현재 설정"을 다시 적용해야 합니다.
+- ☑ **앱 ID 확정**: `com.ljh.bungeoppang` (capacitor.config.json, build.gradle의 namespace·applicationId, Kotlin 패키지 `MainActivity.kt`, iOS Bundle ID 모두 반영됨). **스토어에 한 번 올리면 바꿀 수 없습니다.**
 - ☐ **개인정보처리방침 URL** (아래 5장)
 - ☐ **지원(문의) 이메일 또는 URL**: 두 스토어 모두 필수입니다.
 
@@ -84,14 +77,14 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
 
 ## 5. 개인정보처리방침
 
-- 게임 진행 상황(돈, 날짜, 설정)은 **기기 안(localStorage)에만** 저장됩니다. 서버, 로그인, 광고, 분석 도구, 결제가 모두 없습니다.
-- 그래도 **두 스토어 모두 개인정보처리방침 URL이 필수**입니다. 노션 공개 페이지나 GitHub Pages 한 장이면 충분합니다.
-- ⚠️ **확인 필요**: 현재 `game/index.html`이 Google Fonts(fonts.googleapis.com)를 **인터넷에서 불러옵니다.** 이렇게 되면 ① 오프라인에서 글꼴이 바뀌고 ② 사용자의 IP가 Google로 전송됩니다. 출시 전에 글꼴 파일을 게임 폴더 안에 넣는 것(self-host)을 강력히 권합니다. 그러면 "어떤 데이터도 외부로 전송하지 않음"이라고 쓸 수 있습니다. (팀 규칙 "런타임 네트워크 요청 없음"에도 맞습니다.)
-- App Store 개인정보 항목: **"데이터를 수집하지 않음"**. Play 데이터 보안: **수집·공유하는 데이터 없음**. 글꼴 문제를 해결한 다음 기준입니다.
+- 게임 진행 상황은 기기 안(localStorage + 앱 Preferences)에 저장됩니다.
+- 서버로 보내는 것: ① 랭킹에 참여한 경우 가게 이름·누적 판매 개수·누적 수익(Firebase 익명 계정) ② 알림을 켠 경우 푸시 토큰과 언어 ③ AdMob 광고(광고 ID, 기기 정보) ④ Google Fonts 요청 시 IP.
+- Play 데이터 보안 양식과 App Store 개인정보 항목을 위 내용대로 신고해야 합니다. "수집하지 않음"은 쓸 수 없습니다.
+- 정식 방침: https://bungeoppanglee-8282.github.io/Bungeoppang-tycoon/ (문의 bungeoppanglee@gmail.com)
 
 방침 초안 (붙여 넣어서 쓰세요):
 > **붕어빵 타이쿤 개인정보처리방침**
-> 붕어빵 타이쿤은 어떠한 개인정보도 수집, 저장, 전송하지 않습니다. 게임 진행 상황은 사용자의 기기 안에만 저장되며, 앱을 삭제하면 함께 삭제됩니다. 광고, 분석 도구, 로그인, 인앱 결제를 사용하지 않습니다. 문의: [이메일]
+> 전문은 위 정식 방침 URL을 사용하세요. (랭킹·푸시·광고 수집 항목 포함본)
 > 시행일: 20XX-XX-XX
 
 ---
@@ -163,7 +156,7 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
   > 📱 레트로 스킨
   > 버튼 하나로 도트 그래픽과 8비트 소리의 피처폰 감성으로 바뀌어요.
   >
-  > ✔ 광고 없음 ✔ 인앱 결제 없음 ✔ 인터넷 없이 플레이 ✔ 한국어/영어 지원
+  > ✔ 실시간 랭킹 ✔ 연속 출석 보상 ✔ 10개 언어 지원
 
 ### English
 
@@ -194,7 +187,7 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
   > 📱 RETRO SKIN
   > One tap turns on pixel art and 8-bit sounds, just like the feature-phone days.
   >
-  > ✔ No ads ✔ No in-app purchases ✔ Plays offline ✔ Korean & English
+  > ✔ Live rankings ✔ Daily streak rewards ✔ 10 languages
   >
   > The English version includes a step-by-step tutorial.
 

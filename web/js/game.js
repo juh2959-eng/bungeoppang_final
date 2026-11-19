@@ -251,6 +251,8 @@ function openSheet(h,lock){paused=true;$('sheet').innerHTML=h;$('veil').hidden=f
 function closeSheet(force){if(!force&&$('veil').dataset.lock)return;$('veil').hidden=true;$('veil').dataset.lock='';if(R&&R.running)paused=false;last=performance.now()}
 
 // ---------- shop ----------
+// shortcut: no store billing wired yet, so app and Toss builds hide paid items; only the web test build keeps the mock checkout
+const noBilling=()=>BUILD==='toss'||!!window.Capacitor?.isNativePlatform?.();
 let shopTab='kitchen',iapId=null,shopBack=false;   // shopBack: the shop was opened from the pause sheet, closing it returns there
 function shopItems(){
   const it=[];const lvl=S.top;
@@ -288,7 +290,7 @@ function shopSheet(){
   openSheet(`<div class="shop"><button class="xbtn" data-act="close" aria-label="close">✕</button>
     <div class="shophead"><div class="ribbon">${t('shop')}</div><span class="cashpill"><img src="${SC.cashbox}" alt="">${money(S.wallet)}</span></div>
     <div class="tabs">${tabs.map(x=>`<button class="tab${x===shopTab?' on':''}" data-tab="${x}">${t(tn[x])}</button>`).join('')}</div>
-    ${shopTab==='xp'?`<div class="xptab">${xpBody()}</div>`:''}<div class="items${shopTab==='deco'||shopTab==='store'?' cards':''}">${(shopTab==='xp'?[]:shopItems()).map(i=>`<div class="item ${i.state}"><div class="iico">${i.ico}</div><div class="itx"><b>${i.name}</b><small>${i.desc}</small></div>
+    ${shopTab==='xp'?`<div class="xptab">${xpBody()}</div>`:''}<div class="items${shopTab==='deco'||shopTab==='store'?' cards':''}">${(shopTab==='xp'?[]:shopItems()).filter(i=>!i.real||!noBilling()).map(i=>`<div class="item ${i.state}"><div class="iico">${i.ico}</div><div class="itx"><b>${i.name}</b><small>${i.desc}</small></div>
       ${i.state==='max'?`<span class="tag ok">✓ ${t('max')}</span>`:i.state==='own'?`<span class="tag ok">✓ ${t('owned')}</span>`:i.state==='ship'?`<span class="tag ship">${i.id[0]==='d'?'🚚':'🔬'} ${i.need}</span>`:i.state==='lock'?`<span class="tag">🔒 ${i.need}</span>`:
       i.real?`<button class="gbtn sm iap" data-buy="${i.id}">💎 ${i.real}</button>`:`<button class="gbtn sm${S.wallet<i.cost?' poor':''}" data-buy="${i.id}">${money(i.cost)}</button>`}</div>`).join('')}</div>
     <button class="gbtn ghost wide" data-act="close">${t('close')}</button>
@@ -297,6 +299,7 @@ function shopSheet(){
 function buy(id){
   const it=shopItems().find(i=>i.id===id);if(!it||it.state)return;
   // shortcut: mock checkout; the app build must call the App Store / Play billing here instead
+  if(it.real&&noBilling())return;
   if(it.real){iapId=id;return openSheet(`<div class="pause"><div class="ribbon">${it.name}</div><p class="sub">${t('iapTest',it.real)}</p><div class="row3"><button class="gbtn ghost" data-act="iapno">${t('cancel')}</button><button class="gbtn iap" data-act="iapok">💎 ${it.real}</button></div></div>`)}
   if(S.wallet<it.cost){toast(t('tCash'));return}
   S.wallet-=it.cost;
