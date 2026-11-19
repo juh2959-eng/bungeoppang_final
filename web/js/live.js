@@ -67,9 +67,11 @@ function nameSheet(){openSheet(`<div class="end"><div class="ribbon">🏮</div><
 const shopTitle=()=>S.shopName?`${S.shopName} ${t('nameSuffix')}`:t('title');
 
 // --- notifications: planned here, delivered by the app shell (Capacitor LocalNotifications); a browser tab cannot send them while closed ---
-const QUIET=[21*60+30,7*60+50], NOTIF_MAX_PER_DAY=2;    // * no sends 21:30-07:50, at most 2 a day
+const WINDOWS=[[480,530],[715,780],[1080,1350]], NOTIF_MAX_PER_DAY=2;    // * sends only 08:00-08:50, 11:55-13:00, 18:00-22:30 (device clock), at most 2 a day; same windows as the server push
 function outOfQuiet(ts){const d=new Date(ts),m=d.getHours()*60+d.getMinutes();
-  if(m>=QUIET[0]){d.setDate(d.getDate()+1);d.setHours(7,50,0,0)}else if(m<QUIET[1])d.setHours(7,50,0,0);return d.getTime()}
+  if(WINDOWS.some(([a,b])=>m>=a&&m<=b))return ts;
+  const nx=WINDOWS.find(([a])=>a>m);if(!nx)d.setDate(d.getDate()+1);const a=(nx||WINDOWS[0])[0];
+  d.setHours(a/60|0,a%60,0,0);return d.getTime()}
 function buildNotifs(now=Date.now()){
   const on=P.notif||{},at=(days,h,mi)=>{const d=new Date(now);d.setDate(d.getDate()+days);d.setHours(h,mi,0,0);return d.getTime()},list=[];
   if(on.profit!==false){

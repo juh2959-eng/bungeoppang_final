@@ -131,7 +131,7 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
 
 - **이름(제목)**: 붕어빵 타이쿤
 - **부제 (App Store)**: 추억의 피처폰 붕어빵 장사 게임
-- **간단한 설명 (Play, 80자 이내)**: 반죽 붓고, 팥 넣고, 뒤집어! 30일 안에 푸드트럭 사장님이 되어 보세요.
+- **간단한 설명 (Play, 80자 이내)**: 반죽 붓고, 팥 넣고, 뒤집어! 60단계를 넘어 푸드트럭 사장님이 되어 보세요.
 - **키워드 (App Store)**: 붕어빵,타이쿤,장사,요리,가게,경영,피처폰,레트로,추억,간식,푸드트럭
 - **자세한 설명**:
   > 그 시절 피처폰으로 하던 붕어빵 장사, 기억나세요?
@@ -151,7 +151,6 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
   >
   > 🛒 키우는 재미
   > 틀 줄을 늘리고, 가스 불을 키우고, 노점을 꾸밀수록 붕어빵 값이 올라가요.
-  > 목표는 30일 안에 50만 원짜리 스테인리스 푸드트럭!
   >
   > 📱 레트로 스킨
   > 버튼 하나로 도트 그래픽과 8비트 소리의 피처폰 감성으로 바뀌어요.
@@ -162,7 +161,7 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
 
 - **Name (title)**: Bungeoppang Tycoon
 - **Subtitle (App Store)**: Retro fish-bread stall game
-- **Short description (Play, ≤80)**: Pour, fill, flip! Grow a street cart into a food truck in 30 days.
+- **Short description (Play, ≤80)**: Pour, fill, flip! Grow a street cart into a food truck over 60 stages.
 - **Keywords (App Store)**: tycoon,cooking,shop,bakery,street food,korean,retro,taiyaki,snack,food truck,idle,timing
 - **Full description**:
   > Remember the fish-shaped bread stall game on your old flip phone? It's back!
@@ -182,7 +181,6 @@ npm run sync         # game → www 복사(BRIEF.md 제외) + 안드로이드/iO
   >
   > 🛒 UPGRADE YOUR STALL
   > More mold rows, a hotter stove, and decorations that raise your price.
-  > Goal: buy the 500,000-won food truck within 30 days.
   >
   > 📱 RETRO SKIN
   > One tap turns on pixel art and 8-bit sounds, just like the feature-phone days.
