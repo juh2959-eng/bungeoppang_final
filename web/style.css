@@ -884,3 +884,9 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 .opt .optlbl{flex:1;display:flex;align-items:center;gap:6px;min-height:60px;background:none;border:0;font:inherit;color:inherit;text-align:start;padding:0;cursor:pointer}.opt .optlbl .caret{color:#c45a10;font-weight:400}
 .opt .optval{background:none;border:0;font:inherit;color:#c45a10;padding:8px 0 8px 16px;cursor:pointer}
 .ico-lav{font-style:normal;color:#b9a2ee;font-weight:700}
+
+/* gas bar: thicker and red; hold it to turn the flames up under every mold */
+#fuel{height:36px;border-radius:14px;pointer-events:auto;cursor:pointer;touch-action:none}
+#fuel i,#fuel.low i{background:linear-gradient(90deg,#b3121b,#ff3b30)}
+#fuel b{font-size:16px;line-height:30px}
+#grill.heat .slot .fire{opacity:var(--heat,0);transform:scaleY(calc(var(--fs,1)*(.6 + var(--heat,0)*.9)));transition:opacity .15s}
