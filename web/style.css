@@ -911,3 +911,10 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 @keyframes bagdrop{from{transform:translateY(-30px) scale(.7);opacity:0}}
 @keyframes bagbump{40%{transform:scale(1.08,.92)}}
 @keyframes baggive{40%{transform:translate(-40px,-30px) scale(1.1)}100%{transform:translate(-70px,-60px) scale(.5);opacity:0}}
+/* gas hold: whole grill swaps to the lava mold picture, 3 heat stages; slots go see-through so the picture's molds show */
+#grill.gas-on::before{background:url(assets/img/gas1.webp) center/100% 100% no-repeat;box-shadow:none;animation:none;opacity:1}
+#grill.gas2::before{background-image:url(assets/img/gas2.webp)}
+#grill.gas3::before{background-image:url(assets/img/gas3.webp)}
+#grill.gas-on .slot{background:transparent;box-shadow:none}
+#grill.gas-on .slot::before{opacity:0}
+#grill.gas-on .slot .fire{display:none}
