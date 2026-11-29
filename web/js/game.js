@@ -328,7 +328,8 @@ function settingsSheet(inStage){
     ${inStage?`<button class="gbtn big" data-act="close">▶ ${t('resume')}</button>`:''}
     <div class="opts">
       <div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}">🎵 ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm">${P.bgm===false?t('off'):t('on')}</button></div>
-      ${bgmOpen?`<div class="sub-opts"><label class="opt sub"><span><i class="ico-lav">♫</i> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label></div>`:''}
+      ${bgmOpen?`<div class="sub-opts"><label class="opt sub"><span><i class="ico-lav">♫</i> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label>
+        <label class="opt sub"><span><i class="ico-lav">♪</i> ${t('bgmTrk')}</span><select id="bgmtrk">${BGM_URL.map((_,i)=>`<option value="${i}"${i===bgmTrk()?' selected':''}>${t('bgmTrk')} ${i+1}</option>`).join('')}</select></label></div>`:''}
       <button class="opt" data-opt="sound"><span>🔊 ${t('sound')}</span><b>${P.sound?t('on'):t('off')}</b></button>
       <label class="opt"><span>🎚️ ${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>
       <label class="opt"><span>🌐 ${t('language')}</span>${langSel()}</label>

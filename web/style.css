@@ -573,7 +573,8 @@ img{max-width:none}
 .rtl #sheet,.rtl #toast,.rtl #hint,.rtl .cbub{direction:rtl}
 #langsel{font:inherit;font-size:30px;padding:12px 18px;border-radius:16px;border:3px solid #c98a4b;background:#fff8ec;color:#5a3418;max-width:100%}
 .langpick #langsel{display:block;width:80%;margin:18px auto 26px;font-size:36px}
-label.opt #langsel{font-size:26px;padding:6px 10px}
+label.opt #langsel,#bgmtrk{font-size:26px;padding:6px 10px}
+#bgmtrk{font:inherit;border-radius:16px;border:3px solid #c98a4b;background:#fff8ec;color:#5a3418}
 .volrow{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}#volsel{width:58%;accent-color:#e8772e;height:34px}#volnum{min-width:52px;text-align:end}
 
 /* stainless cooling rack, 4 rails */
