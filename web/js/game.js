@@ -36,6 +36,7 @@ const grace=()=>(Math.max(2.5,GAS[S.gas-1]*.6)+2.2)*M().grace;   // +2.2s window
 const rackN=()=>rackCap(R.n)*(S.rack2?2:1);
 const maxCust=()=>R&&R.sp?2:M().guests;
 const dif=()=>R.ev?1:ramp(R.n);
+const tier=()=>R.ev?0:tierOf(R.n);   // stepped extra difficulty after stage 60
 const bunDone=b=>b==='ev'?`${IMGP}bun_event_${season()}.webp`:BUN(b,'done');
 const fillIco=f=>SC['tub_'+f];
 function icon(k){
@@ -461,7 +462,7 @@ function pickBatter(){
 function genOrder(type){
   const T=CT[type],o={};
   // later stages order a bit more, never above MAX_ORDER
-  const fills=availFills(),n=Math.min(M().order,M().plus+rnd(T.lo,T.hi)+(type==='family'&&R.n>=UNLOCK_AT('group')?2:0)+(Math.random()<dif()*.6?1:0)),kinds=R.n>=UNLOCK_AT('kinds3')?3:2;
+  const fills=availFills(),n=Math.min(M().order,M().plus+rnd(T.lo,T.hi)+(type==='family'&&R.n>=UNLOCK_AT('group')?2:0)+(Math.random()<dif()*.6+tier()*.05?1:0)),kinds=R.n>=UNLOCK_AT('kinds3')?3:2;
   for(let i=0;i<n;i++){
     const b=pickBatter();let f=T.like&&fills.includes(T.like)&&Math.random()<.6?T.like:pick(fills);
     if(b==='ev')f=EV[season()].fill;
@@ -481,7 +482,7 @@ function spawn(forceType,forceOrder){
   if(!forceType)for(const [k,v] of pool){r-=v.w*(k==='jerk'?jf:1);if(r<=0){type=k;break}}
   const T=CT[type],img=pick(T.img),order=forceOrder||genOrder(type);
   // patience eases down 25% across stages 1-40, plus a lunch-rush cut from its unlock stage
-  const max=T.pat*M().pat*(S.pat2?1.5:1)*(1-.3*dif())*(R.n>=UNLOCK_AT('lunch')?.9:1)*[1,.95,.85,.75][S.gas-1]*(R.boost.stove?1.3:1)*(R.boost.stool?1.25:1)*(T.elder&&has('flower')?1.2:1);
+  const max=T.pat*M().pat*(S.pat2?1.5:1)*(1-.3*dif())*(1-.03*tier())*(R.n>=UNLOCK_AT('lunch')?.9:1)*[1,.95,.85,.75][S.gas-1]*(R.boost.stove?1.3:1)*(R.boost.stool?1.25:1)*(T.elder&&has('flower')?1.2:1);
   const c={id:++cid,type,spot,x:xs[spot],img,pose:T.pose&&T.pose[img],order,need:{...order},pat:max,max,state:'wait',age:0,dirty:true};
   const el=document.createElement('div');el.className='cu';el.dataset.cust=c.id;el.style.left='820px';
   el.innerHTML=`<div class="bub">${T.bundle?`<em class="pk">${t('pack')}</em>`:''}${T.mini?`<em class="pk red">${t('wantsMini')}</em>`:''}<div class="its"></div><div class="pat"><i></i></div></div>
@@ -525,7 +526,7 @@ function tick(dt){
   if(R.nextSpawn>1e8)R.nextSpawn=3;   // coach finished: customers start coming
   if(R.t<R.dur-10){R.nextSpawn-=dt;if(R.nextSpawn<=0){if(R.cust.length<maxCust())spawn();
     const nf=R.night?1.2+(has('lantern')?.15:0)+(has('lights')?.25:0):1;
-    R.nextSpawn=SPAWN_GAP+M().gap+(5-4*dif())*(R.n>=UNLOCK_AT('rush')?.85:1)/nf/(S.truck?1.3:1)*(.5+Math.random())}}
+    R.nextSpawn=SPAWN_GAP+M().gap+(5-4*dif())*(1-.05*tier())*(R.n>=UNLOCK_AT('rush')?.85:1)/nf/(S.truck?1.3:1)*(.5+Math.random())}}
   const stock=R.plates.some(p=>p.n>0);
   if(!R.cat){R.nextCat-=dt;if(R.nextCat<=0&&stock){R.cat={left:3.5};sfx('meow');FX.on('catIn')}}
   else if(R.cat.eat!=null){R.cat.eat-=dt;if(R.cat.eat<=0){R.cat=null;R.nextCat=rnd(35,70)}}
@@ -677,18 +678,18 @@ function hint(){
 // ---------- map (staircase) ----------
 // stage map: the painted snowy road; 10 stages per page, each a numbered bungeoppang (gold = open, grey = locked)
 let mapPage=null;
-const sprite=(n,lock)=>`background-image:url(${IMGP}${lock?'map_lock':'map_open'}.webp);background-position:${((n-1)%6)*20}% ${Math.floor((n-1)/6)*100/9}%`;
+const sprite=(n,lock)=>`background-image:url(${IMGP}${lock?'map_lock':'map_open'}.webp);background-position:${((n-1)%6)*20}% ${Math.floor((n-1)%60/6)*100/9}%`;
 function drawMap(){fuelBar();
   const m=$('map');if(m.hidden)return;
   $('mcash').textContent=money(S.wallet);$('mxp').innerHTML=`⭐ Lv.${lvlOf(S.xpTotal||0)} <small>${fmt(S.xp||0)} XP</small>`;$('mtitle').textContent=t('title');typeof liveDraw==='function'&&liveDraw();
-  const top=Math.min(S.top,STAGES),pages=STAGES/10;if(mapPage===null)mapPage=Math.floor((top-1)/10);
+  const top=Math.min(S.top,STAGES),pages=Math.ceil(STAGES/10);if(mapPage===null)mapPage=Math.floor((top-1)/10);
   const first=mapPage*10+1,adv=!!S.adv&&top<STAGES;
   $('stairs').innerHTML=`<button class="mpg prev" data-page="-1" ${mapPage?'':'disabled'} aria-label="previous">◀</button>
-    <span class="mpgl">${t('stageRange',first,first+9)}</span>
+    <span class="mpgl">${t('stageRange',first,Math.min(first+9,STAGES))}</span>
     <button class="mpg next" data-page="1" ${mapPage<pages-1?'':'disabled'} aria-label="next">▶</button>`
    +(()=>{const a=ROAD[top-1-(first-1)],b=ROAD[top-(first-1)];if(!adv||!a||!b)return '';   // next node on another page: no trail
     return [1,2,3,4,5].map(i=>`<i class="advdot" style="left:${a[0]+(b[0]-a[0])*i/6}%;top:${a[1]+(b[1]-a[1])*i/6}%;--i:${i}"></i>`).join('')+`<i class="advhop" style="--x0:${a[0]}%;--y0:${a[1]}%;--x1:${b[0]}%;--y1:${b[1]}%"><img src="${BUN('plain','done')}" alt=""></i>`})()
-   +ROAD.map(([x,y],k)=>{const n=first+k,st=S.stars[n]||0,lock=n>S.top,cur=n===top,done=st>0&&!cur,ms=MILESTONE[n],right=x>50;
+   +ROAD.map(([x,y],k)=>{const n=first+k;if(n>STAGES)return '';const st=S.stars[n]||0,lock=n>S.top,cur=n===top,done=st>0&&!cur,ms=MILESTONE[n],right=x>50;
     return `<button class="mnode ${lock?'lock':cur?'cur':done?'done':'open'}${adv&&cur?' adv-from':''}${adv&&n===top+1?' adv-to':''}" data-stage="${n}" style="left:${x}%;top:${y}%" ${lock?'disabled':''} aria-label="${t('stageN',n)}">
       <span class="msp" style="${sprite(n,lock)}"></span>
       ${done?`<span class="mchk">✓</span><span class="mdone">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}
@@ -768,7 +769,7 @@ document.addEventListener('pointerdown',e=>{
   else if(d.mode){P.mode=P.mode===d.mode?'normal':d.mode;savePref();drawMap();toast(t(P.mode==='easy'?'mEasyD':P.mode==='hard'?'mHardD':'mNormalD'))}
   else if(b.id==='mevent')preStage(S.top,true);
   else if(b.id==='mxp')xpSheet();
-  else if(d.page){mapPage=Math.max(0,Math.min(STAGES/10-1,mapPage+ +d.page));drawMap()}
+  else if(d.page){mapPage=Math.max(0,Math.min(Math.ceil(STAGES/10)-1,mapPage+ +d.page));drawMap()}
   else if(d.xp)exchangeXP(d.xp==='all'?Infinity:+d.xp);
   else if(b.id==='mprep')prepSheet();
   else if(d.prep)startPrep(d.prep);
