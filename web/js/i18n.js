@@ -62,7 +62,7 @@ ko:{
   c7:'⑥ 접시를 누르면 기다리는 손님에게 건네줘요.', cBag:'건넨 붕어빵은 손님 봉투에 쏙 담겨요. 주문을 다 채우면 봉투째 가져가요.',
   cCrumb:'빈 틀에 부스러기가 생기면 톡 눌러 치워요. 돈과 경험치를 조금 받아요.',
   cGas:'가스바를 꾹 누르고 있으면 불이 세져서 더 빨리 구워져요.',
-  cMilk:'우유를 팔게 되면 우유를 누르세요. 컵이 채워지고 바로 주문이 나가요.',
+  cMilk:'우유는 '+MILK_STAGE+'단계부터 열려요. 우유를 누르면 컵이 채워지고 바로 주문이 나가요.',
   c8:'잘했어요! 빨간불이 되면 타니까 조심! 이제 혼자 해 봐요.',
 },
 en:{
@@ -124,9 +124,9 @@ en:{
   c0:"Welcome, boss! Bake the bungeoppang (fish-shaped pastry) your guests want and sell it. Let's do one together.",
   c1:'① Tap the batter tub to pour batter into a mold.', c2:'② This guest wants red bean. Tap the red bean tub to add the filling.', c3:'③ Tap the mold to cover it with batter. The fire turns on!',
   c4:'Wait until the blue fire timer fills up.', c5:'④ Green light! Tap the mold to flip it.', c6:'⑤ It is done! Tap the mold to move it to a plate.',
-  c7:'⑥ Tap the plate to hand it to the waiting guest.', cBag:'Handed buns drop into the guest's paper bag. A full order leaves with the bag.',
+  c7:'⑥ Tap the plate to hand it to the waiting guest.', cBag:'Handed buns drop into the guest’s paper bag. A full order leaves with the bag.',
   cCrumb:'Crumbs on an empty mold? Tap to clean them for a little money and XP.',
   cGas:'Hold the gas bar to turn up the flame and bake faster.',
-  cMilk:'Once you sell milk, tap a milk to fill the cup and the order goes out right away.',
+  cMilk:'Milk opens at stage '+MILK_STAGE+'. Tap a milk to fill the cup and the order goes out right away.',
   c8:'Well done! Red means burning, so be quick. Now try it on your own.',
 }};

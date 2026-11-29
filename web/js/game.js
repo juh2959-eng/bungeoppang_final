@@ -601,7 +601,7 @@ function draw(){
   const mc=mi.querySelector('.mcnt'),mn=miniN();if(mc._n!==mn){mc._n=mn;mc.textContent=mn;mi.querySelector('.pile').innerHTML=`<img src="${BUN('plain','done')}" alt="">`.repeat(Math.min(5,mn))}
   mi.querySelector('.minipile').classList.toggle('glow',miniN()>0&&R.cust.some(c=>c.state==='wait'&&(c.pat/c.max<.35||c.need.mini>0)));
   // milk
-  const mk=$('milk'),mOn=S.milks.includes('white')&&R.n>=MILK_STAGE;mk.classList.toggle('locked',!mOn);
+  const mk=$('milk'),mOn=S.milks.includes('white')&&R.n>=MILK_STAGE;mk.classList.toggle('locked',!mOn&&!(R.coach!=null&&COACH[R.coach].k==='cMilk'));   // milk lesson shows the open counter
   mk.querySelector('.slock small').textContent=R.n<MILK_STAGE?t('needStage',MILK_STAGE):t('shop');
   mk.querySelectorAll('.mcol').forEach((b,i)=>b.classList.toggle('off',!S.milks.includes(MILKS[i])));
   mk.querySelectorAll('.cup').forEach((el,i)=>{const cp=R.cups[i];el.className='cup'+(cp?' m-'+cp.m+' '+cp.st:'');
@@ -636,7 +636,7 @@ const COACH=[
   {k:'cBag',info:true,el:()=>(R.cust.find(c=>c.el)||{}).el?.querySelector('.bag')||$('counter')},
   {k:'cCrumb',info:true,el:()=>slotEl(0)},
   {k:'cGas',info:true,el:()=>$('fuel')},
-  {k:'cMilk'},
+  {k:'cMilk',info:true,el:()=>$('milk')},
   {k:'c8'},
 ];
 function coachTick(){
