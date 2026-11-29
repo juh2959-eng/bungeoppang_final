@@ -10,7 +10,7 @@ const CP=window.Capacitor&&window.Capacitor.Plugins;
 if(CP){
   CP.App&&CP.App.addListener('appStateChange',({isActive})=>isActive?appShow():appHide());
   // Android back: close an open, non-locked sheet; otherwise swallow it (no accidental exit)
-  CP.App&&CP.App.addListener('backButton',()=>{if(!$('veil').hidden&&!$('veil').dataset.lock)closeSheet()});
+  CP.App&&CP.App.addListener('backButton',()=>{if(!$('veil').hidden&&!$('veil').dataset.lock)softClose()});
   CP.StatusBar&&CP.StatusBar.hide().catch(()=>{});
   keepAwake();
 }

@@ -784,7 +784,9 @@ document.addEventListener('pointerdown',e=>{
   else if(d.opt)opt(d.opt);
   else if(d.key)key(d.key);
 });
-$('veil').addEventListener('pointerdown',e=>{if(e.target===$('veil'))closeSheet()});
+// tap outside / back button: during a stage it never resumes play by itself (only 'resume' does); a shop opened from pause goes back to pause
+function softClose(){if(R&&R.running){if(shopBack){shopBack=false;buildKitchen();settingsSheet(true)}return}closeSheet()}
+$('veil').addEventListener('pointerdown',e=>{if(e.target===$('veil'))softClose()});
 
 // feature-phone keypad: 1-9 molds, * batter, 0 serve next order, # calm with a mini bun
 function key(k){

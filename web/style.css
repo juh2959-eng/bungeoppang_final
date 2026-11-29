@@ -379,7 +379,7 @@ img{max-width:none}
 .crow{display:flex;gap:10px;justify-content:flex-end}
 
 /* ---------- experience ---------- */
-.xpp{position:absolute;left:312px;top:76px;display:flex;align-items:center;gap:6px;background:#2a160bcc;border:3px solid #fff3d0;border-radius:20px;padding:2px 12px 2px 8px;font-size:20px}
+.xpp{position:absolute;left:352px;top:76px;display:flex;align-items:center;gap:6px;background:#2a160bcc;border:3px solid #fff3d0;border-radius:20px;padding:2px 12px 2px 8px;font-size:20px}
 .xpp i{font-style:normal;font-size:14px;color:#ffe08a}
 .xpbar{width:90px;height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}
 .xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd8ff,#3aa6ff);transition:width .3s}
