@@ -889,4 +889,13 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 #fuel{height:36px;border-radius:14px;pointer-events:auto;cursor:pointer;touch-action:none}
 #fuel i,#fuel.low i{background:linear-gradient(90deg,#b3121b,#ff3b30)}
 #fuel b{font-size:16px;line-height:30px}
-#grill.heat .slot .fire{opacity:var(--heat,0);transform:scaleY(calc(var(--fs,1)*(.6 + var(--heat,0)*.9)));transition:opacity .15s}
+#grill.gas-on .slot .fire{opacity:var(--heat,0);transform:scaleY(calc(var(--fs,1)*(.6 + var(--heat,0)*.9)));transition:opacity .15s}
+
+/* room for the thicker gas bar: the steel rack is 38px shorter and the kitchen moves up by the same */
+#counter{height:76px}#plates{height:76px}#kitchen{top:616px;bottom:auto;height:626px}
+/* hold the gas bar: the gaps between molds glow red like lava */
+#grill::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:radial-gradient(ellipse at 50% 60%,#ff7a1a 0,#e8300f 40%,#b0120a 75%,#5a0804 100%);box-shadow:inset 0 0 18px #ff3b1a}
+#grill.gas-on::before{opacity:var(--heat,0);animation:lava 1.2s ease-in-out infinite alternate}
+#grill.gas-on .slot{z-index:1}
+@keyframes lava{from{filter:brightness(.85) saturate(1.1)}to{filter:brightness(1.25) saturate(1.4)}}

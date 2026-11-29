@@ -147,7 +147,7 @@ addEventListener('pointerdown',()=>{if(AC&&AC.state==='suspended')AC.resume().ca
 
 // hold the gas bar: flames under every mold grow while the finger stays down, then die back; game.js reads window.gasHeat to cook faster
 (()=>{let heat=0,down=false,iv=null;const g=()=>$('grill');
-  const step=()=>{heat=Math.max(0,Math.min(1,heat+(down?.06:-.1)));window.gasHeat=heat;const el=g();if(el){el.style.setProperty('--heat',heat);el.classList.toggle('heat',heat>0)}if(!down&&!heat){clearInterval(iv);iv=null}};
+  const step=()=>{heat=Math.max(0,Math.min(1,heat+(down?.06:-.1)));window.gasHeat=heat;const el=g();if(el){el.style.setProperty('--heat',heat);el.classList.toggle('gas-on',heat>0)}if(!down&&!heat){clearInterval(iv);iv=null}};
   const on=v=>{down=v;if(v&&!iv)iv=setInterval(step,40);if(v)buzz(4)};
   document.addEventListener('pointerdown',e=>{if(e.target.closest('#fuel'))on(true)});
   ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>down&&on(false)));})();
