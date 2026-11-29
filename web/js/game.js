@@ -508,11 +508,11 @@ function tick(dt){
   coachTick();const fz=R.coach!=null;
   if(!fz)R.t+=dt;
   if(!R.night&&R.t>=R.dur*NIGHT_AT){R.night=true;FX.on('night');drawScene()}
-  const ck=cook(),gr=grace(),hx=1+.8*(window.gasHeat||0);   // holding the gas bar: up to 1.8x heat, buns cook and burn faster
+  const ck=cook(),gr=grace(),hx=1+.8*(window.gasHeat||0);   // holding the gas bar: up to 1.8x heat, buns cook faster (burning stays at normal speed)
   S.slots.forEach((s,i)=>{if(i>=activeSlots())return;
     if(s.st==='c')s.t+=dt;   // time since covered: after 1.5s the flip arrow shows
     if(s.st==='a'||s.st==='b'){s.t+=dt*hx;if(s.t>=ck){s.st+='-ready';s.t=0;s.hold=0;beep([1047,1568],.18,{gap:.07,vol:.07})}}
-    else if(s.st.endsWith('-ready')){if(s.hold>0)s.hold-=dt;else if(!(R.ice>0))s.t+=dt*hx;if(s.t>=gr){s.st='burnt';R.burnt++;FX.on('burn',{i})}}});
+    else if(s.st.endsWith('-ready')){if(s.hold>0)s.hold-=dt;else if(!(R.ice>0))s.t+=dt;if(s.t>=gr){s.st='burnt';R.burnt++;FX.on('burn',{i})}}});
   if(!R.sp&&!R.ev&&R.n%GOLD_EVERY===0&&!R.gold&&!fz)goldTick(dt);
   if(R.ice>0)R.ice-=dt;
   const m=R.miniSt;if(m.st==='cook'){m.t+=dt;if(m.t>=MINI.time){m.st='ready';beep([1319,1760],.18,{gap:.07,vol:.07})}}
