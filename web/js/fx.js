@@ -115,16 +115,15 @@ setInterval(()=>{if(typeof S==='undefined'||paused||document.hidden||fxRM())retu
   S.slots.forEach((s,i)=>{if(i>=S.rows*3||!(s.st==='a'||s.st==='b'||s.st.endsWith('-ready'))||Math.random()<.45)return;const c=fxR(els[i]);if(!c)return;
     fxP('fx-steam',c.x+rr(-c.w/3,c.w/3),c.y-c.h*.15,[[0,0,.6,0],[rr(-4,4),-14,1,.8],[rr(-10,10),-38,1.5,0]],rr(900,1300))})},420);
 
-// kettle tips in from the left of the mold and pours the batter in a stream
-const BATTER_COL={plain:'#f4dca0',straw:'#f7a6c0',choco:'#8a5a3c',matcha:'#9cc46a',purple:'#a98ad6',ev:'#f4dca0'};
-function kettle(sl,i){if(!sl)return;sl.querySelector('.kettle')?.remove();const k=document.createElement('span');k.className='kettle';
-  k.innerHTML=`<img src="${IMGP}kettle.webp" alt=""><i style="--bc:${BATTER_COL[S.slots[i]?.b]||BATTER_COL.plain}"></i>`;sl.appendChild(k);setTimeout(()=>k.remove(),fxRM()?300:900)}
+// kettle tips in from the left of the mold and pours the batter
+function kettle(sl){if(!sl)return;sl.querySelector('.kettle')?.remove();const k=document.createElement('span');k.className='kettle';
+  k.innerHTML=`<img src="${IMGP}kettle.webp" alt="">`;sl.appendChild(k);setTimeout(()=>k.remove(),fxRM()?300:900)}
 
 // ---------- event hooks (game.js calls FX.on at moments worth dressing up) ----------
 const FX={on(name,d={}){try{
   const sl=d.i!=null?fxSlot(d.i):null,sc=fxR(sl);
   switch(name){
-    case 'pour':kettle(sl,d.i);buzz(6);break;
+    case 'pour':kettle(sl);buzz(6);break;
     case 'fill':squash(sl);buzz(6);break;
     case 'cover':squash(sl);buzz(6);setTimeout(()=>sfx('sizzle'),120);break;
     case 'flip':squash(sl);buzz(12);setTimeout(()=>sfx('sizzle'),220);if(sc)puff('fx-steam',sc,3,800);break;
