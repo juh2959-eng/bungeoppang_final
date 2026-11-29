@@ -38,8 +38,8 @@ const EVENT_PAY=2;     // seasonal event stage pays double
 const CH={"assets/img/cimg_auntie.webp": 256, "assets/img/cimg_dad.webp": 265, "assets/img/cimg_kid.webp": 269, "assets/img/cimg_mom.webp": 232, "assets/img/cimg_student.webp": 258, "assets/img/cimg_worker.webp": 310, "assets/img/cpose_auntie_1.webp": 192, "assets/img/cpose_auntie_2.webp": 204, "assets/img/cpose_auntie_3.webp": 211, "assets/img/cpose_auntie_4.webp": 208, "assets/img/cpose_dad_1.webp": 208, "assets/img/cpose_dad_2.webp": 209, "assets/img/cpose_dad_3.webp": 218, "assets/img/cpose_dad_4.webp": 218, "assets/img/cpose_student_1.webp": 190, "assets/img/cpose_student_2.webp": 190, "assets/img/cpose_student_3.webp": 190, "assets/img/cpose_student_4.webp": 190, "assets/img/cpose_girl_1.webp": 190, "assets/img/cpose_girl_2.webp": 190, "assets/img/cpose_girl_3.webp": 190, "assets/img/cpose_girl_4.webp": 190, "assets/img/cpose_worker_1.webp": 205, "assets/img/cpose_worker_2.webp": 208, "assets/img/cpose_worker_3.webp": 212, "assets/img/cpose_worker_4.webp": 209, "assets/img/cpose_gent_1.webp": 190, "assets/img/cpose_gent_2.webp": 235, "assets/img/cpose_gent_3.webp": 229, "assets/img/cpose_gent_4.webp": 230, "assets/img/cpose_grandpa_1.webp": 190, "assets/img/cpose_grandpa_2.webp": 190, "assets/img/cpose_grandpa_3.webp": 190, "assets/img/cpose_grandpa_4.webp": 190, "assets/img/cpose_bully_1.webp": 223, "assets/img/cpose_bully_2.webp": 215, "assets/img/cpose_bully_3.webp": 223, "assets/img/cpose_bully_4.webp": 190, "assets/img/cpose_jerk_1.webp": 195, "assets/img/cpose_jerk_2.webp": 193, "assets/img/cpose_jerk_3.webp": 190, "assets/img/cpose_jerk_4.webp": 190, "assets/img/cpose_bully_run.webp": 223};
 
 // ---------- stages ----------
-const STAGES=95;
-// past stage 60 the game gets harder in steps: +1 tier every 5 stages (61-65 tier 1 ... 91-95 tier 7)
+const STAGES=100;
+// past stage 60 the game gets harder in steps: +1 tier every 5 stages (61-65 tier 1 ... 96-100 tier 8)
 const tierOf=n=>n>60?Math.ceil((n-60)/5):0;
 // 10 stage spots along the road in the map background (x%, y%), bottom to top
 const ROAD=[[29.01, 75.06], [58.55, 70.33], [54.94, 60.47], [23.38, 57.18], [46.44, 49.34], [77.05, 43.9], [52.71, 36.12], [21.15, 34.93], [35.18, 23.98], [66.63, 22.97]];
@@ -54,7 +54,9 @@ const r500=x=>Math.round(x/500)*500;
 const stageDur=n=>n<=3?[50,65,80][n-1]:Math.min(120,80+(n-3)*2.5);
 // goal keeps the old earn-rate (it was tuned for 150s/165s stages), scaled to the shorter clock
 // after stage 10 the goal eases to 80%: with max 3 guests 10s apart, a near-perfect run earns about 1.25x the goal at the top stages
-const stageGoal=n=>Math.max(500,r500((3000+1000*(n-1)+8*(n-1)**2)*(stageDur(n)-15)/((n<4?150:165)-15)*(n<=10?1:Math.max(.8,1-(n-10)*.02))*(BASE_PRICE+15*n)/(500+15*n)));   // goals were tuned at a 500 base price; scale to the 200 base (decor adds ~15/stage)   // first ~15s of a stage is baking, so scale by selling time
+// past 60 the goal only climbs 4% per tier: guests per stage are capped (120s clock), so the old quadratic goal became unwinnable from ~80
+const stageGoal=n=>n>60?r500(goalBase(60)*(1+.04*tierOf(n))):goalBase(n);
+const goalBase=n=>Math.max(500,r500((3000+1000*(n-1)+8*(n-1)**2)*(stageDur(n)-15)/((n<4?150:165)-15)*(n<=10?1:Math.max(.8,1-(n-10)*.02))*(BASE_PRICE+15*n)/(500+15*n)));   // goals were tuned at a 500 base price; scale to the 200 base (decor adds ~15/stage)   // first ~15s of a stage is baking, so scale by selling time
 const NIGHT_AT=.6;  // fraction of the stage after which it is night
 // milestones shown on the staircase map and announced when reached
 // something new every 2-3 stages up to 40; RAMP_END is where the difficulty curve tops out

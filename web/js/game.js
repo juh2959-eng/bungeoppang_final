@@ -462,7 +462,7 @@ function pickBatter(){
 function genOrder(type){
   const T=CT[type],o={};
   // later stages order a bit more, never above MAX_ORDER
-  const fills=availFills(),n=Math.min(M().order,M().plus+rnd(T.lo,T.hi)+(type==='family'&&R.n>=UNLOCK_AT('group')?2:0)+(Math.random()<dif()*.6+tier()*.05?1:0)),kinds=R.n>=UNLOCK_AT('kinds3')?3:2;
+  const fills=availFills(),n=Math.min(M().order,M().plus+rnd(T.lo,T.hi)+(type==='family'&&R.n>=UNLOCK_AT('group')?2:0)+(Math.random()<dif()*.6+tier()*.038?1:0)),kinds=R.n>=UNLOCK_AT('kinds3')?3:2;
   for(let i=0;i<n;i++){
     const b=pickBatter();let f=T.like&&fills.includes(T.like)&&Math.random()<.6?T.like:pick(fills);
     if(b==='ev')f=EV[season()].fill;
@@ -482,7 +482,7 @@ function spawn(forceType,forceOrder){
   if(!forceType)for(const [k,v] of pool){r-=v.w*(k==='jerk'?jf:1);if(r<=0){type=k;break}}
   const T=CT[type],img=pick(T.img),order=forceOrder||genOrder(type);
   // patience eases down 25% across stages 1-40, plus a lunch-rush cut from its unlock stage
-  const max=T.pat*M().pat*(S.pat2?1.5:1)*(1-.3*dif())*(1-.03*tier())*(R.n>=UNLOCK_AT('lunch')?.9:1)*[1,.95,.85,.75][S.gas-1]*(R.boost.stove?1.3:1)*(R.boost.stool?1.25:1)*(T.elder&&has('flower')?1.2:1);
+  const max=T.pat*M().pat*(S.pat2?1.5:1)*(1-.3*dif())*(1-.02*tier())*(R.n>=UNLOCK_AT('lunch')?.9:1)*[1,.95,.85,.75][S.gas-1]*(R.boost.stove?1.3:1)*(R.boost.stool?1.25:1)*(T.elder&&has('flower')?1.2:1);
   const c={id:++cid,type,spot,x:xs[spot],img,pose:T.pose&&T.pose[img],order,need:{...order},pat:max,max,state:'wait',age:0,dirty:true};
   const el=document.createElement('div');el.className='cu';el.dataset.cust=c.id;el.style.left='820px';
   el.innerHTML=`<div class="bub">${T.bundle?`<em class="pk">${t('pack')}</em>`:''}${T.mini?`<em class="pk red">${t('wantsMini')}</em>`:''}<div class="its"></div><div class="pat"><i></i></div></div>
@@ -526,7 +526,7 @@ function tick(dt){
   if(R.nextSpawn>1e8)R.nextSpawn=3;   // coach finished: customers start coming
   if(R.t<R.dur-10){R.nextSpawn-=dt;if(R.nextSpawn<=0){if(R.cust.length<maxCust())spawn();
     const nf=R.night?1.2+(has('lantern')?.15:0)+(has('lights')?.25:0):1;
-    R.nextSpawn=SPAWN_GAP+M().gap+(5-4*dif())*(1-.05*tier())*(R.n>=UNLOCK_AT('rush')?.85:1)/nf/(S.truck?1.3:1)*(.5+Math.random())}}
+    R.nextSpawn=SPAWN_GAP+M().gap+(5-4*dif())*(1-.03*tier())*(R.n>=UNLOCK_AT('rush')?.85:1)/nf/(S.truck?1.3:1)*(.5+Math.random())}}
   const stock=R.plates.some(p=>p.n>0);
   if(!R.cat){R.nextCat-=dt;if(R.nextCat<=0&&stock){R.cat={left:3.5};sfx('meow');FX.on('catIn')}}
   else if(R.cat.eat!=null){R.cat.eat-=dt;if(R.cat.eat<=0){R.cat=null;R.nextCat=rnd(35,70)}}
