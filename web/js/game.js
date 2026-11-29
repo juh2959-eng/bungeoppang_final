@@ -99,7 +99,7 @@ function missionFor(n){
   if(S.batters.includes('straw')||S.batters.includes('matcha')||n>=CHOCO_STAGE)l.push('special');
   return l[(n*7)%l.length];
 }
-const serveN=n=>5+Math.floor(n*.8);
+const serveN=n=>Math.min(10,5+Math.floor(n*.8));   // a 120s stage fits about 10 guests
 const missionText=(m,n)=>m==='serve'?t('mi_serve',serveN(n)):t('mi_'+m);
 function missionOk(){const m=R.mission;return m==='noBurn'?R.burnt===0:m==='noLeave'?R.walk===0:m==='serve'?R.served>=serveN(R.n):m==='drinks'?R.drinks>=3:m==='minis'?R.calms>=2:m==='special'?R.special>=3:R.event>=3}
 
@@ -526,7 +526,7 @@ function tick(dt){
   if(R.nextSpawn>1e8)R.nextSpawn=3;   // coach finished: customers start coming
   if(R.t<R.dur-10){R.nextSpawn-=dt;if(R.nextSpawn<=0){if(R.cust.length<maxCust())spawn();
     const nf=R.night?1.2+(has('lantern')?.15:0)+(has('lights')?.25:0):1;
-    R.nextSpawn=SPAWN_GAP+M().gap+(5-4*dif())*(1-.03*tier())*(R.n>=UNLOCK_AT('rush')?.85:1)/nf/(S.truck?1.3:1)*(.5+Math.random())}}
+    R.nextSpawn=(SPAWN_GAP+M().gap+(5-4*dif())*(R.n>=UNLOCK_AT('rush')?.85:1)/nf/(S.truck?1.3:1)*(.5+Math.random()))*(1-.03*tier())}}
   const stock=R.plates.some(p=>p.n>0);
   if(!R.cat){R.nextCat-=dt;if(R.nextCat<=0&&stock){R.cat={left:3.5};sfx('meow');FX.on('catIn')}}
   else if(R.cat.eat!=null){R.cat.eat-=dt;if(R.cat.eat<=0){R.cat=null;R.nextCat=rnd(35,70)}}

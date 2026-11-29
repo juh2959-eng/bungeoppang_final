@@ -54,9 +54,9 @@ const r500=x=>Math.round(x/500)*500;
 const stageDur=n=>n<=3?[50,65,80][n-1]:Math.min(120,80+(n-3)*2.5);
 // goal keeps the old earn-rate (it was tuned for 150s/165s stages), scaled to the shorter clock
 // after stage 10 the goal eases to 80%: with max 3 guests 10s apart, a near-perfect run earns about 1.25x the goal at the top stages
+const goalBase=n=>Math.max(500,r500((3000+1000*(n-1)+8*(n-1)**2)*(stageDur(n)-15)/((n<4?150:165)-15)*(n<=10?1:Math.max(.8,1-(n-10)*.02))*(BASE_PRICE+15*n)/(500+15*n)));   // goals were tuned at a 500 base price; scale to the 200 base (decor adds ~15/stage)   // first ~15s of a stage is baking, so scale by selling time
 // past 60 the goal only climbs 4% per tier: guests per stage are capped (120s clock), so the old quadratic goal became unwinnable from ~80
 const stageGoal=n=>n>60?r500(goalBase(60)*(1+.04*tierOf(n))):goalBase(n);
-const goalBase=n=>Math.max(500,r500((3000+1000*(n-1)+8*(n-1)**2)*(stageDur(n)-15)/((n<4?150:165)-15)*(n<=10?1:Math.max(.8,1-(n-10)*.02))*(BASE_PRICE+15*n)/(500+15*n)));   // goals were tuned at a 500 base price; scale to the 200 base (decor adds ~15/stage)   // first ~15s of a stage is baking, so scale by selling time
 const NIGHT_AT=.6;  // fraction of the stage after which it is night
 // milestones shown on the staircase map and announced when reached
 // something new every 2-3 stages up to 40; RAMP_END is where the difficulty curve tops out
