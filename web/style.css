@@ -879,3 +879,5 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 @media (prefers-reduced-motion:reduce){.slot .kettle,.slot .kettle i{animation:none;opacity:0}}
 .slot:has(.kettle){z-index:6}
 .slot:has(.kettle) .bi{animation:bif .9s ease-out}@keyframes bif{0%,35%{opacity:0;transform:scale(.6)}75%,100%{opacity:1;transform:none}}
+
+.cal .wd{display:block;padding:5px 0;border-radius:8px;background:#f3e3c8;color:#6b4224;font-size:17px;font-weight:700;text-align:center}.cal .wd.sun{color:#e0402e}.cal .wd.sat{color:#2f6fd6}

@@ -31,7 +31,8 @@ function attSheet(){
   const a=S.att=S.att||{days:{},streak:0,last:''},now=new Date(),td=today(),y=now.getFullYear(),m=now.getMonth();
   const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),done=!!a.days[td];
   const next=(a.last===today(new Date(Date.now()-864e5))?a.streak:0)%7+1,r=attReward(done?((a.streak-1)%7+1):next);
-  let cells='<i></i>'.repeat(first);
+  const wf=new Intl.DateTimeFormat(P.lang==='tw'?'zh-TW':P.lang,{weekday:'short'});   // 2023-01-01 is a Sunday
+  let cells=[0,1,2,3,4,5,6].map(w=>`<b class="wd${w?w===6?' sat':'':' sun'}">${wf.format(new Date(2023,0,1+w))}</b>`).join('')+'<i></i>'.repeat(first);
   for(let d=1;d<=n;d++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     cells+=`<i class="${a.days[k]?'st':''}${k===td?' td':''}"${k===td&&!done?' data-live="stamp"':''}>${a.days[k]?'<img src="'+BUN('plain','done')+'" alt="">':d}</i>`}
   openSheet(`<div class="pre att"><div class="ribbon">📅 ${t('att')}</div><p class="sub">${now.getFullYear()}.${m+1} · ${t('attStreak',a.streak)}</p>
