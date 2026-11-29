@@ -183,7 +183,7 @@ function receiptSheet(next){rcNext=next;rkSync();
   const items=Object.keys(grp).map(a=>a==='mini'?row(t('mini'),grp[a][0][1],'-','g'):
     row(a==='milk'?t('milk'):t('b_'+a),'','','g')+grp[a].map(([b,q,v])=>row('ㄴ '+t((a==='milk'?'m_':'f_')+b),q,money(v),'rcsub')).join('')).join('');
   const sum=(n,v,c='')=>`<div class="rcsum ${c}"><b>${n}</b><span>${v}</span></div>`;
-  openSheet(`<div class="rcpt"><button class="xbtn" data-live="rcok">✕</button><div class="ribbon">🐟 ${t('rcT')}</div><div class="rcawn"></div>
+  openSheet(`<div class="rcpt"><button class="xbtn" data-live="rcok">✕</button><div class="ribbon"><img class="rcico" src="${bunDone('plain')}" alt=""> ${t('rcT')}</div><div class="rcawn"></div>
     <div class="rcpaper"><p>${t('rcShop')} ${esc(shopTitle())}</p><p>${t('rcStage')} ${t('stageN',R.n)}${R.ev?' ★':''}</p><hr>
       ${row(t('rcItem'),t('rcQty'),t('rcAmt'),'h')}${items||row('-','0','-')}<hr>
       ${sum(t('rcGuests'),t('rcN',R.served+R.walk+(R.ran||0)))}${sum(t('rcAngry'),t('rcN',R.walk),R.walk?'bad':'')}${R.ran?sum(t('rcRan'),t('rcN',R.ran),'bad'):''}

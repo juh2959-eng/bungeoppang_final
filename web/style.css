@@ -826,7 +826,8 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 /* stage receipt */
 .cal i[data-live]{cursor:pointer}
 .rcpt{position:relative;margin:-30px -26px;padding:26px 18px 18px;border-radius:28px;background:linear-gradient(#c08a52,#96592b);box-shadow:inset 0 0 0 5px #7a4520}
-.rcpt .xbtn{right:-6px;top:-10px}
+.rcpt .xbtn{right:8px;top:8px}
+.rcico{height:1.3em;vertical-align:-.3em}
 .rcpt .ribbon{font-size:34px;z-index:1}
 .rcawn{height:34px;margin:-8px 0 0;border-radius:0 0 18px 18px;background:repeating-linear-gradient(90deg,#f39a3d 0 44px,#fff3dc 44px 88px)}
 .rcpaper{position:relative;background:#fbf3e2;margin:10px 6px 0;padding:18px 20px 22px;text-align:left;color:#4a2c12;font-size:21px;border-radius:6px 6px 0 0}
