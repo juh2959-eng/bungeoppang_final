@@ -321,17 +321,17 @@ function legalSheet(){openSheet(`<div class="pause"><div class="ribbon">📄 ${t
 function docSheet(title,body,url){openSheet(`<div class="pause doc"><div class="ribbon">${title}</div><div class="doctext">${body}</div>
   ${url?`<a class="gbtn ghost wide" href="${url}" target="_blank" rel="noopener">${t('lgWeb')}</a>`:''}
   <button class="gbtn ghost wide" data-act="legal">${t('close')}</button></div>`)}
-let nfOpen=false;   // the notification group stays open across the sheet rebuild an option triggers
+let nfOpen=false, bgmOpen=false;   // the notification group stays open across the sheet rebuild an option triggers
 function settingsSheet(inStage){
   openSheet(`<div class="pause"><button class="xbtn" data-act="close" aria-label="close">✕</button>
     <div class="ribbon">${inStage?t('pause'):'⚙'}</div>
     ${inStage?`<button class="gbtn big" data-act="close">▶ ${t('resume')}</button>`:''}
     <div class="opts">
-      <button class="opt" data-opt="bgm"><span>🎵 ${t('bgm')}</span><b>${P.bgm===false?t('off'):t('on')}</b></button>
-      <label class="opt"><span>🎵 ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label>
-      <button class="opt" data-opt="sound"><span>${t('sound')}</span><b>${P.sound?t('on'):t('off')}</b></button>
-      <label class="opt"><span>${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>
-      <label class="opt"><span>${t('language')}</span>${langSel()}</label>
+      <div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}">🎵 ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm">${P.bgm===false?t('off'):t('on')}</button></div>
+      ${bgmOpen?`<div class="sub-opts"><label class="opt sub"><span><i class="ico-lav">♫</i> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label></div>`:''}
+      <button class="opt" data-opt="sound"><span>🔊 ${t('sound')}</span><b>${P.sound?t('on'):t('off')}</b></button>
+      <label class="opt"><span>🎚️ ${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>
+      <label class="opt"><span>🌐 ${t('language')}</span>${langSel()}</label>
       ${inStage?'':`<button class="opt" data-opt="skin"><span>${t('skin')}</span><b>${P.skin==='phone'?t('retro'):t('modern')}</b></button>
       ${BUILD==='toss'?'':`<button class="opt" data-opt="nfopen"><span>🔔 ${t('nfGroup')}</span><b class="caret">${nfOpen?'⌃':'⌄'}</b></button>`}
       ${nfOpen&&BUILD!=='toss'?`<div class="sub-opts">${['profit','event','back','streak','rank'].map(k=>`<button class="opt sub" data-opt="n_${k}"><span>${t('nf_'+k)}</span><i class="sw${(P.notif||{})[k]===false?'':' on'}"></i></button>`).join('')}</div>`:''}`}
@@ -739,6 +739,7 @@ document.addEventListener('change',e=>{if(e.target.id==='volsel'){savePref();sfx
   drawMap();settingsSheet(R&&R.running)});
 function opt(o){
   if(o==='nfopen'){nfOpen=!nfOpen;return settingsSheet(R&&R.running)}
+  if(o==='bgmopen'){bgmOpen=!bgmOpen;return settingsSheet(R&&R.running)}
   if(o==='sound')P.sound=!P.sound;
   else if(o==='bgm'){P.bgm=P.bgm===false;if(P.bgm&&!(P.bgmVol>0))P.bgmVol=40;bgmApply()}
   else if(o.startsWith('n_')){const k=o.slice(2);P.notif=P.notif||{};P.notif[k]=P.notif[k]===false;planNotifs()}

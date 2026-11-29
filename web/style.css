@@ -879,3 +879,8 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 .slot:has(.kettle) .bi{animation:bif .9s ease-out}@keyframes bif{0%,35%{opacity:0;transform:scale(.6)}75%,100%{opacity:1;transform:none}}
 
 .cal .wd{display:block;padding:5px 0;border-radius:8px;background:#f3e3c8;color:#6b4224;font-size:17px;font-weight:700;text-align:center}.cal .wd.sun{color:#e0402e}.cal .wd.sat{color:#2f6fd6}
+
+/* bgm row: the label opens the volume accordion, the on/off value toggles music */
+.opt .optlbl{flex:1;display:flex;align-items:center;gap:6px;min-height:60px;background:none;border:0;font:inherit;color:inherit;text-align:start;padding:0;cursor:pointer}.opt .optlbl .caret{color:#c45a10;font-weight:400}
+.opt .optval{background:none;border:0;font:inherit;color:#c45a10;padding:8px 0 8px 16px;cursor:pointer}
+.ico-lav{font-style:normal;color:#b9a2ee;font-weight:700}
