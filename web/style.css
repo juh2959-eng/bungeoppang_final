@@ -869,3 +869,13 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 .authbtn.k{background:#fee500;color:#191919}
 .authbtn.n{background:#03c75a;color:#fff}
 .authbtn.guest{background:linear-gradient(#8a5a36,#6b4224);color:#fff}
+
+/* kettle pour: sits left of the mold, tilts, batter streams from the spout */
+.slot .kettle{position:absolute;left:-18px;top:-40px;width:84px;z-index:5;pointer-events:none;transform-origin:30% 80%;animation:ktl .9s ease-in-out forwards}
+.slot .kettle img{width:100%;display:block;filter:drop-shadow(0 4px 3px #0007)}
+.slot .kettle i{position:absolute;left:74px;top:60px;width:6px;height:0;border-radius:3px;background:var(--bc);transform:rotate(-38deg);transform-origin:top;animation:kst .9s ease-in-out forwards}
+@keyframes ktl{0%{opacity:0;transform:translate(-14px,6px) rotate(-10deg)}18%{opacity:1;transform:translate(0,0) rotate(0)}35%,72%{opacity:1;transform:rotate(22deg)}100%{opacity:0;transform:translate(-10px,4px) rotate(0)}}
+@keyframes kst{0%,30%{height:0;opacity:0}40%,68%{height:30px;opacity:1}82%,100%{height:0;opacity:0;top:86px}}
+@media (prefers-reduced-motion:reduce){.slot .kettle,.slot .kettle i{animation:none;opacity:0}}
+.slot:has(.kettle){z-index:6}
+.slot:has(.kettle) .bi{animation:bif .9s ease-out}@keyframes bif{0%,35%{opacity:0;transform:scale(.6)}75%,100%{opacity:1;transform:none}}
