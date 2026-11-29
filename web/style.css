@@ -899,3 +899,14 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 #grill.gas-on::before{opacity:var(--heat,0);animation:lava 1.2s ease-in-out infinite alternate}
 #grill.gas-on .slot{z-index:1}
 @keyframes lava{from{filter:brightness(.85) saturate(1.1)}to{filter:brightness(1.25) saturate(1.4)}}
+
+/* paper bag beside each customer: buns drop in as they are served, the full bag is handed over when the order is done */
+.cu .bag{position:absolute;right:-6px;bottom:36px;width:100px;z-index:3;pointer-events:none;transform-origin:50% 100%}
+.cu .bag img{width:100%;display:block;position:relative;filter:drop-shadow(0 4px 3px #0006)}
+.cu .bagin{position:absolute;left:0;right:0;top:-34%;height:60%;z-index:0}
+.cu .bagin img{position:absolute;width:66%;animation:bagdrop .3s ease-out;filter:drop-shadow(0 2px 2px #0005)}
+.cu .bag.bump{animation:bagbump .3s ease-out}
+.cu.happy .bag{animation:baggive .7s ease-in forwards}
+@keyframes bagdrop{from{transform:translateY(-30px) scale(.7);opacity:0}}
+@keyframes bagbump{40%{transform:scale(1.08,.92)}}
+@keyframes baggive{40%{transform:translate(-40px,-30px) scale(1.1)}100%{transform:translate(-70px,-60px) scale(.5);opacity:0}}

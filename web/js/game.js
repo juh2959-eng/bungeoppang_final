@@ -405,6 +405,10 @@ function fly(fromEl,toEl,src){
 }
 
 // ---------- serving ----------
+// paper bag at each customer: served buns drop in, in the batter colour that was ordered (milk goes straight to the bubble)
+function bagAdd(c,k){const [a]=k.split('|');if(a==='milk'||k==='mini')return;const box=c.el&&c.el.querySelector('.bagin');if(!box)return;
+  const n=box.children.length;if(n>=6)return;setTimeout(()=>{const im=document.createElement('img');im.src=bunDone(a);im.style.left=[0,34,17,6,28,14][n]+'%';im.style.top=[18,14,0,-6,-10,-22][n]+'%';im.style.rotate=[-28,24,-8,-36,16,-4][n]+'deg';box.appendChild(im);
+    const bg=c.el.querySelector('.bag');bg.classList.remove('bump');void bg.offsetWidth;bg.classList.add('bump')},fxRM()?0:360)}
 function needOf(k){return R.cust.find(c=>c.state==='wait'&&c.need[k]>0)}
 // give one unit of key k to customer c
 function giveKey(c,k){
@@ -486,7 +490,7 @@ function spawn(forceType,forceOrder){
   const c={id:++cid,type,spot,x:xs[spot],img,pose:T.pose&&T.pose[img],order,need:{...order},pat:max,max,state:'wait',age:0,dirty:true};
   const el=document.createElement('div');el.className='cu';el.dataset.cust=c.id;el.style.left='820px';
   el.innerHTML=`<div class="bub">${T.bundle?`<em class="pk">${t('pack')}</em>`:''}${T.mini?`<em class="pk red">${t('wantsMini')}</em>`:''}<div class="its"></div><div class="pat"><i></i></div></div>
-    <img class="cimg" alt="" style="${T.tint?`filter:${T.tint}`:''}"><span class="mad">💢</span><span class="nm">${t(type)}</span>`;
+    <img class="cimg" alt="" style="${T.tint?`filter:${T.tint}`:''}"><span class="mad">💢</span><span class="nm">${t(type)}</span><span class="bag"><span class="bagin"></span><img src="${IMGP}bag.webp" alt=""></span>`;
   $('custs').appendChild(el);c.el=el;R.cust.push(c);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.left=c.x+'px'}));
   beep([880],.08,{vol:.05});
@@ -756,7 +760,7 @@ document.addEventListener('pointerdown',e=>{
   if(d.slot!==undefined){if(!paused)tapSlot(+d.slot)}
   else if(d.tub){if(!paused){const [k,v]=d.tub.split(':');tapTub(k,v)}}
   else if(d.plate!==undefined){if(!paused){const p=R.plates[+d.plate];if(p.k){const k=p.k,c=needOf(k);if(!c){toast(t('tNoOne'));shake(b);return}
-    fly(b.querySelector('.stack img')||b,c.el.querySelector('.bub'),bunDone(k.split('|')[0]));p.n--;if(!p.n)p.k=null;giveKey(c,k)}}}
+    fly(b.querySelector('.stack img')||b,c.el.querySelector('.bag')||c.el.querySelector('.bub'),bunDone(k.split('|')[0]));bagAdd(c,k);p.n--;if(!p.n)p.k=null;giveKey(c,k)}}}
   else if(d.cup!==undefined){if(!paused)tapCup(+d.cup)}
   else if(d.mini){if(!paused)tapMini(d.mini)}
   else if(b.id==='cat'){if(R.cat&&R.cat.eat==null){R.cat=null;R.nextCat=rnd(35,70);toast(t('tShoo'));FX.on('catShoo')}}
