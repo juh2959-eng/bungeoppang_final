@@ -629,13 +629,12 @@ const COACH=[
   {k:'c2',el:()=>tubEl('f','red'),ok:()=>S.slots[0].st==='p2'},
   {k:'c3',el:()=>slotEl(0),ok:()=>S.slots[0].st==='c'},
   {k:'c5',el:()=>slotEl(0),ok:()=>S.slots[0].st==='b'},
-  {k:'c4',el:()=>slotEl(0),wait:true,ok:()=>S.slots[0].st==='b-ready'},
+  {k:'c4',el:()=>$('fuel'),wait:true,ok:()=>S.slots[0].st==='b-ready'},
   {k:'c6',el:()=>slotEl(0),ok:()=>R.plates.some(p=>p.n>0)},
   {k:'c7',el:()=>R.plates.findIndex(p=>p.n>0)>=0?plateEl(R.plates.findIndex(p=>p.n>0)):plateEl(0),ok:()=>R.served>0},
   // info steps: spotlight only, the player reads and taps "next"
   {k:'cBag',info:true,el:()=>(R.cust.find(c=>c.el)||{}).el?.querySelector('.bag')||$('counter')},
   {k:'cCrumb',info:true,el:()=>slotEl(0)},
-  {k:'cGas',info:true,el:()=>$('fuel')},
   {k:'cMilk',info:true,el:()=>$('milk')},
   {k:'c8'},
 ];
@@ -647,7 +646,7 @@ function coachTick(){
 function coachDraw(){
   const c=$('coach');if(!R||!R.running||R.coach==null){c.hidden=true;return}
   const st=COACH[R.coach],n=COACH.length;c.hidden=false;
-  const p=c.querySelector('p');if(p._k!==R.coach+P.lang){p._k=R.coach+P.lang;p.textContent=t(st.k);c.querySelector('small').textContent=`${R.coach+1} / ${n}`;
+  const p=c.querySelector('p');if(p._k!==R.coach+P.lang){p._k=R.coach+P.lang;p.textContent=t(st.k)+(st.k==='c4'?' '+t('cGasH'):'');c.querySelector('small').textContent=`${R.coach+1} / ${n}`;
     c.querySelector('[data-coach="next"]').hidden=!!st.el&&!st.info;c.querySelector('[data-coach="next"]').textContent=R.coach===n-1?t('coachGo'):t('coachNext')}
   const hole=c.querySelector('.hole'),bub=c.querySelector('.cbub');
   if(!st.el){hole.style.cssText='left:360px;top:640px;width:0;height:0';c.classList.add('center');return}

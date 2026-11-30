@@ -410,3 +410,14 @@ Object.assign(L.tw,{advGo:"開啟下一關"});
 Object.assign(L.tw,{bgm:'背景音樂',bgmVol:'背景音樂音量'});
 Object.assign(L.tw,{goldOn:'✨ 黃金鯛魚燒出現！所有鯛魚燒立刻烤好',goldGot:m=>`黃金鯛魚燒售出 +${m}`});
 Object.assign(L.tw,{rkDel:'刪除我的排行紀錄',rkDelDone:'已刪除你的排行紀錄'});
+// tutorial wait step: gas hint appended to c4
+Object.assign(L.ko,{cGasH:'아래 가스바를 꾹 누르고 있으면 불이 세져서 금방 구워져요!'});
+Object.assign(L.en,{cGasH:'Hold the gas bar below to turn up the flame and bake fast!'});
+Object.assign(L.zh,{cGasH:'按住下方的燃气条，火力变大，很快就烤好！'});
+Object.assign(L.tw,{cGasH:'按住下方的瓦斯條，火力變大，很快就烤好！'});
+Object.assign(L.ja,{cGasH:'下のガスバーを長押しすると火が強くなってすぐ焼けるよ！'});
+Object.assign(L.ar,{cGasH:'اضغط مطولًا على شريط الغاز بالأسفل لتقوية النار والخَبز بسرعة!'});
+Object.assign(L.es,{cGasH:'¡Mantén pulsada la barra de gas para subir el fuego y hornear rápido!'});
+Object.assign(L.vi,{cGasH:'Giữ thanh gas bên dưới để lửa to hơn và nướng nhanh!'});
+Object.assign(L.th,{cGasH:'กดแถบแก๊สด้านล่างค้างไว้ ไฟจะแรงขึ้นและอบเสร็จเร็ว!'});
+Object.assign(L.id,{cGasH:'Tahan bilah gas di bawah agar api membesar dan cepat matang!'});
