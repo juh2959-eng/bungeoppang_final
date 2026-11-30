@@ -931,3 +931,4 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 .oico{background:none}
 .ogrp>button.opt{width:100%;border:0;font-family:inherit;font-size:22px}.ogrp .oico{width:1.6em;height:1.6em;margin-inline-end:4px}
 label.opt #langsel,.ogrp #langsel,.ogrp #bgmtrk{font-family:inherit;font-size:20px;font-weight:700;width:170px;padding:6px 10px;border-radius:14px;border:3px solid #c98a4b;background:#fff8ec;color:#5a3418}select option{font-size:16px;font-weight:400}
+.opt .caret,.ogrp .caret{font-size:16px}
