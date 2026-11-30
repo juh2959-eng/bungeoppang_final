@@ -327,14 +327,13 @@ function settingsSheet(inStage){
     <div class="ribbon">${inStage?t('pause'):'<img class="gearico" src="assets/img/gear.webp" alt="">'}</div>
     ${inStage?`<button class="gbtn big" data-act="close">▶ ${t('resume')}</button>`:''}
     <div class="opts">
-      <div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}">🎵 ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm">${P.bgm===false?t('off'):t('on')}</button></div>
-      ${bgmOpen?`<div class="sub-opts"><label class="opt sub"><span><i class="ico-lav">♫</i> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label>
-        <label class="opt sub"><span><i class="ico-lav">♪</i> ${t('bgmTrk')}</span><select id="bgmtrk">${BGM_URL.map((_,i)=>`<option value="${i}"${i===bgmTrk()?' selected':''}>${t('bgmTrk')} ${i+1}</option>`).join('')}</select></label></div>`:''}
-      <button class="opt" data-opt="sound"><span>🔊 ${t('sound')}</span><b>${P.sound?t('on'):t('off')}</b></button>
-      <label class="opt"><span>🎚️ ${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>
-      <label class="opt"><span>🌐 ${t('language')}</span>${langSel()}</label>
-      ${inStage?'':`<button class="opt" data-opt="skin"><span>${t('skin')}</span><b>${P.skin==='phone'?t('retro'):t('modern')}</b></button>
-      ${BUILD==='toss'?'':`<button class="opt" data-opt="nfopen"><span>🔔 ${t('nfGroup')}</span><b class="caret">${nfOpen?'⌃':'⌄'}</b></button>`}
+      <div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}"><img class="oico" src="assets/img/opt/bgm.png" alt=""> ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm" aria-label="${t('bgm')}"><i class="sw${P.bgm===false?'':' on'}"></i></button></div>
+      ${bgmOpen?`<div class="sub-opts"><label class="opt sub"><span><img class="oico" src="assets/img/opt/bgmvol.png" alt=""> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label>
+        <label class="opt sub"><span><img class="oico" src="assets/img/opt/trk.png" alt=""> ${t('bgmTrk')}</span><select id="bgmtrk">${BGM_URL.map((_,i)=>`<option value="${i}"${i===bgmTrk()?' selected':''}>${t('bgmTrk')} ${i+1}</option>`).join('')}</select></label></div>`:''}
+      <button class="opt" data-opt="sound"><span><img class="oico" src="assets/img/opt/sound.png" alt=""> ${t('sound')}</span><i class="sw${P.sound?' on':''}"></i></button>
+      <label class="opt"><span><img class="oico" src="assets/img/opt/vol.png" alt=""> ${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>
+      <label class="opt"><span><img class="oico" src="assets/img/opt/lang.png" alt=""> ${t('language')}</span>${langSel()}</label>
+      ${inStage?'':`${BUILD==='toss'?'':`<button class="opt" data-opt="nfopen"><span><img class="oico" src="assets/img/opt/bell.png" alt=""> ${t('nfGroup')}</span><b class="caret">${nfOpen?'⌃':'⌄'}</b></button>`}
       ${nfOpen&&BUILD!=='toss'?`<div class="sub-opts">${['profit','event','back','streak','rank'].map(k=>`<button class="opt sub" data-opt="n_${k}"><span>${t('nf_'+k)}</span><i class="sw${(P.notif||{})[k]===false?'':' on'}"></i></button>`).join('')}</div>`:''}`}
     </div>
     ${inStage?`<button class="gbtn ghost wide" data-act="pshop">🛒 ${t('shop')}</button><div class="row3"><button class="gbtn ghost" data-act="retry">↻ ${t('retry')}</button><button class="gbtn ghost danger" data-act="quit">🚪 ${t('exitGame')}</button></div>`:
