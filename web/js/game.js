@@ -321,20 +321,20 @@ function legalSheet(){openSheet(`<div class="pause"><div class="ribbon">📄 ${t
 function docSheet(title,body,url){openSheet(`<div class="pause doc"><div class="ribbon">${title}</div><div class="doctext">${body}</div>
   ${url?`<a class="gbtn ghost wide" href="${url}" target="_blank" rel="noopener">${t('lgWeb')}</a>`:''}
   <button class="gbtn ghost wide" data-act="legal">${t('close')}</button></div>`)}
-let nfOpen=false, bgmOpen=false;   // the notification group stays open across the sheet rebuild an option triggers
+let nfOpen=false, bgmOpen=false, sndOpen=false;   // the notification group stays open across the sheet rebuild an option triggers
 function settingsSheet(inStage){
   openSheet(`<div class="pause"><button class="xbtn" data-act="close" aria-label="close">✕</button>
     <div class="ribbon">${inStage?t('pause'):'<img class="gearico" src="assets/img/gear.webp" alt="">'}</div>
     ${inStage?`<button class="gbtn big" data-act="close">▶ ${t('resume')}</button>`:''}
     <div class="opts">
-      <div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}"><img class="oico" src="assets/img/opt/bgm.png" alt=""> ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm" aria-label="${t('bgm')}"><i class="sw${P.bgm===false?'':' on'}"></i></button></div>
-      ${bgmOpen?`<div class="sub-opts"><label class="opt sub"><span><img class="oico" src="assets/img/opt/bgmvol.png" alt=""> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label>
-        <label class="opt sub"><span><img class="oico" src="assets/img/opt/trk.png" alt=""> ${t('bgmTrk')}</span><select id="bgmtrk">${BGM_URL.map((_,i)=>`<option value="${i}"${i===bgmTrk()?' selected':''}>${t('bgmTrk')} ${i+1}</option>`).join('')}</select></label></div>`:''}
-      <button class="opt" data-opt="sound"><span><img class="oico" src="assets/img/opt/sound.png" alt=""> ${t('sound')}</span><i class="sw${P.sound?' on':''}"></i></button>
-      <label class="opt"><span><img class="oico" src="assets/img/opt/vol.png" alt=""> ${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>
-      <label class="opt"><span><img class="oico" src="assets/img/opt/lang.png" alt=""> ${t('language')}</span>${langSel()}</label>
-      ${inStage?'':`${BUILD==='toss'?'':`<button class="opt" data-opt="nfopen"><span><img class="oico" src="assets/img/opt/bell.png" alt=""> ${t('nfGroup')}</span><b class="caret">${nfOpen?'⌃':'⌄'}</b></button>`}
-      ${nfOpen&&BUILD!=='toss'?`<div class="sub-opts">${['profit','event','back','streak','rank'].map(k=>`<button class="opt sub" data-opt="n_${k}"><span>${t('nf_'+k)}</span><i class="sw${(P.notif||{})[k]===false?'':' on'}"></i></button>`).join('')}</div>`:''}`}
+      <div class="ogrp g-bgm"><div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}"><img class="oico" src="assets/img/opt/bgm.png" alt=""> ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm"><b>${P.bgm!==false?t('on'):t('off')}</b></button></div>
+      ${bgmOpen?`<label class="opt sub"><span><img class="oico" src="assets/img/opt/bgmvol.png" alt=""> ${t('bgmVol')}</span><span class="volrow"><input type="range" id="bgmsel" min="0" max="100" step="5" value="${P.bgmVol??40}" aria-label="${t('bgmVol')}"><b id="bgmnum">${P.bgmVol??40}</b></span></label>
+        <label class="opt sub"><span><img class="oico" src="assets/img/opt/trk.png" alt=""> ${t('bgmTrk')}</span><select id="bgmtrk">${BGM_URL.map((_,i)=>`<option value="${i}"${i===bgmTrk()?' selected':''}>${t('bgmTrk')} ${i+1}</option>`).join('')}</select></label>`:''}</div>
+      <div class="ogrp g-snd"><div class="opt"><button class="optlbl" data-opt="sndopen" aria-expanded="${sndOpen}"><img class="oico" src="assets/img/opt/sound.png" alt=""> ${t('sound')} <b class="caret">${sndOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="sound"><b>${P.sound?t('on'):t('off')}</b></button></div>
+      ${sndOpen?`<label class="opt sub"><span><img class="oico" src="assets/img/opt/vol.png" alt=""> ${t('volume')}</span><span class="volrow"><input type="range" id="volsel" min="0" max="100" step="5" value="${P.vol??100}" aria-label="${t('volume')}"><b id="volnum">${P.vol??100}</b></span></label>`:''}</div>
+      <div class="ogrp g-lang"><label class="opt"><span><img class="oico" src="assets/img/opt/lang.png" alt=""> ${t('language')}</span>${langSel()}</label></div>
+      ${inStage||BUILD==='toss'?'':`<div class="ogrp g-nf"><button class="opt" data-opt="nfopen"><span><img class="oico" src="assets/img/opt/bell.png" alt=""> ${t('nfGroup')}</span><b class="caret">${nfOpen?'⌃':'⌄'}</b></button>
+      ${nfOpen?['profit','event','back','streak','rank'].map(k=>`<button class="opt sub" data-opt="n_${k}"><span>${t('nf_'+k)}</span><i class="sw${(P.notif||{})[k]===false?'':' on'}"></i></button>`).join(''):''}</div>`}
     </div>
     ${inStage?`<button class="gbtn ghost wide" data-act="pshop">🛒 ${t('shop')}</button><div class="row3"><button class="gbtn ghost" data-act="retry">↻ ${t('retry')}</button><button class="gbtn ghost danger" data-act="quit">🚪 ${t('exitGame')}</button></div>`:
       `<button class="gbtn ghost wide" data-act="legal">📄 ${t('lgMenu')}</button><button class="gbtn ghost wide danger" data-act="resetq">${t('reset')}</button><button class="gbtn ghost wide" data-act="close">${t('close')}</button>`}
@@ -749,6 +749,7 @@ document.addEventListener('change',e=>{if(e.target.id==='volsel'){savePref();sfx
 function opt(o){
   if(o==='nfopen'){nfOpen=!nfOpen;return settingsSheet(R&&R.running)}
   if(o==='bgmopen'){bgmOpen=!bgmOpen;return settingsSheet(R&&R.running)}
+  if(o==='sndopen'){sndOpen=!sndOpen;return settingsSheet(R&&R.running)}
   if(o==='sound')P.sound=!P.sound;
   else if(o==='bgm'){P.bgm=P.bgm===false;if(P.bgm&&!(P.bgmVol>0))P.bgmVol=40;bgmApply()}
   else if(o.startsWith('n_')){const k=o.slice(2);P.notif=P.notif||{};P.notif[k]=P.notif[k]===false;planNotifs()}

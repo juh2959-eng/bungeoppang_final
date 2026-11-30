@@ -922,3 +922,12 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 .gearico{height:1.1em;width:auto;vertical-align:middle;filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
 .oico{width:1.4em;height:1.4em;vertical-align:middle;border-radius:6px;object-fit:contain}
 .opt .optval{flex:none;display:flex;align-items:center}
+/* settings groups: one tinted card per topic, its sub rows inside */
+.ogrp{border-radius:20px;border:2px solid var(--gb);background:var(--gt);padding:2px 0}
+.ogrp .opt,.ogrp .opt.sub{background:none;box-shadow:none}
+.ogrp .opt.sub{min-height:48px;padding-left:30px}
+.g-bgm{--gt:#f4eefc;--gb:#e3d4f6}.g-snd{--gt:#ebf4fd;--gb:#cde2f7}.g-lang{--gt:#eff8ea;--gb:#d4ebc7}.g-nf{--gt:#fdeff1;--gb:#f5d4da}
+.ogrp .optval b{color:#e8772e;font-weight:700}
+.oico{background:none}
+.ogrp>button.opt{width:100%;border:0;font-family:inherit;font-size:22px}.ogrp .oico{width:1.6em;height:1.6em;margin-inline-end:4px}
+label.opt #langsel,.ogrp #langsel,.ogrp #bgmtrk{font-family:inherit;font-size:20px;font-weight:700;width:170px;padding:6px 10px;border-radius:14px;border:3px solid #c98a4b;background:#fff8ec;color:#5a3418}.ogrp #langsel option,.ogrp #bgmtrk option{font-size:20px;font-weight:400}
