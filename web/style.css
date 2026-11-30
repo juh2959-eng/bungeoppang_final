@@ -919,4 +919,4 @@ html[lang="ko"] body,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"
 #grill.gas-on .slot{background:transparent;box-shadow:none}
 #grill.gas-on .slot::before{opacity:0}
 #grill.gas-on .slot .fire{display:none}
-.gearico{height:1.1em;width:auto;vertical-align:middle}
+.gearico{height:1.1em;width:auto;vertical-align:middle;filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
