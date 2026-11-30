@@ -324,7 +324,7 @@ function docSheet(title,body,url){openSheet(`<div class="pause doc"><div class="
 let nfOpen=false, bgmOpen=false;   // the notification group stays open across the sheet rebuild an option triggers
 function settingsSheet(inStage){
   openSheet(`<div class="pause"><button class="xbtn" data-act="close" aria-label="close">✕</button>
-    <div class="ribbon">${inStage?t('pause'):'⚙'}</div>
+    <div class="ribbon">${inStage?t('pause'):'<img class="gearico" src="assets/img/gear.webp" alt="">'}</div>
     ${inStage?`<button class="gbtn big" data-act="close">▶ ${t('resume')}</button>`:''}
     <div class="opts">
       <div class="opt"><button class="optlbl" data-opt="bgmopen" aria-expanded="${bgmOpen}">🎵 ${t('bgm')} <b class="caret">${bgmOpen?'⌃':'⌄'}</b></button><button class="optval" data-opt="bgm">${P.bgm===false?t('off'):t('on')}</button></div>
